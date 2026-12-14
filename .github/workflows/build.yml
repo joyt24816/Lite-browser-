@@ -1,0 +1,35 @@
+name: Build Native C++ LiteBrowser EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Unzip Native C++ Project
+        shell: pwsh
+        run: Expand-Archive -Path "LiteBrowser-Win7-Native-CPP.zip" -DestinationPath "." -Force
+
+      - name: Setup MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile Resource and Executable
+        shell: cmd
+        run: |
+          rc.exe /nologo resource.rc
+          cl.exe /nologo /EHsc /O2 /MT /DUNICODE /D_UNICODE main.cpp resource.res /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib ole32.lib oleaut32.lib uuid.lib wininet.lib shell32.lib advapi32.lib shlwapi.lib /OUT:LiteBrowser.exe
+
+      - name: Upload Standalone EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiteBrowser-Win7-ZeroDependency-EXE
+          path: LiteBrowser.exe
