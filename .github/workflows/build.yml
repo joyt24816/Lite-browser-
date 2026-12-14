@@ -26,7 +26,7 @@ jobs:
         shell: cmd
         run: |
           rc.exe /nologo resource.rc
-          cl.exe /nologo /EHsc /O2 /MT /DUNICODE /D_UNICODE main.cpp resource.res /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib ole32.lib oleaut32.lib uuid.lib wininet.lib shell32.lib advapi32.lib shlwapi.lib /OUT:LiteBrowser.exe
+          cl.exe /nologo /utf-8 /EHsc /O2 /MT /DUNICODE /D_UNICODE main.cpp resource.res /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib ole32.lib oleaut32.lib uuid.lib wininet.lib urlmon.lib shell32.lib advapi32.lib shlwapi.lib /OUT:LiteBrowser.exe
 
       - name: Upload Standalone EXE
         uses: actions/upload-artifact@v4
